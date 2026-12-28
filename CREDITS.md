@@ -21,6 +21,9 @@ All are in the public domain.
 | The Startup | Jean Siméon Chardin, *Soap Bubbles*, ca. 1733-34 | [The Met 435888](https://www.metmuseum.org/art/collection/search/435888) |
 | Poor Richard | Charles Willson Peale, *Benjamin Franklin*, 1787 | [The Met 371976](https://www.metmuseum.org/art/collection/search/371976) |
 | Poor Richard header | James McNeill Whistler, *Cremorne Gardens, No. 2*, ca. 1870-80 | [The Met 13223](https://www.metmuseum.org/art/collection/search/13223) |
+| Penn State | Georges de La Tour, *The Fortune-Teller*, probably 1630s | [The Met 436838](https://www.metmuseum.org/art/collection/search/436838) |
+| Freshman year | Pieter Bruegel the Elder, *The Harvesters*, 1565 | [The Met 435809](https://www.metmuseum.org/art/collection/search/435809) |
+| Autumn sky | Albert Bierstadt, *The Rocky Mountains, Lander's Peak*, 1863 | [The Met 10154](https://www.metmuseum.org/art/collection/search/10154) |
 | The 25th reunion | Jan Steen, *The Dissolute Household*, ca. 1663-64 | [The Met 437747](https://www.metmuseum.org/art/collection/search/437747) |
 
 To repaint the assets, save each scan as a PNG in `art/` under the name used in `src/board.py` and `src/misc.py`. The Eakins rower was also trimmed by about 2% on each side to remove the bare canvas edge.
