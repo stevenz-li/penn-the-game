@@ -1,0 +1,17 @@
+import{Game,MAX}from'../src/core.js';import{PLACES,route,hit,BLD}from'../src/map.js';import{ANSWERS,VAGUE,QUESTIONS}from'../src/words.js';
+const A=(c,m)=>{if(!c)throw Error(m)};
+A(ANSWERS.length==QUESTIONS.length&&VAGUE.length==QUESTIONS.length,'q');ANSWERS.forEach((a,i)=>{A(a.length==PLACES.length,'places '+i);a.flat().forEach(s=>A(s.length<=44,'long: '+s))});VAGUE.flat().forEach(s=>A(s.length<=44,'long '+s));
+for(const p of PLACES){const h=hit(p.x,p.z);A(Math.hypot(h[0]-p.x,h[1]-p.z)<1.2,'blocked '+p.id+' '+h);for(const q of PLACES)if(p!=q){const r=route(p.x,p.z,q.x,q.z);A(r.length&&r.length<40,'route');}}
+let s=7;const rnd=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+for(const N of[4,5,6,8,10]){let g=0,caught=0,found=0,nights=0,sees=0,party=0,ss=0,is=0,stu=0,wrongTop=0,t0=Date.now(),stops=0;const byN=[0,0,0,0];
+ for(let k=0;k<(+process.argv[2]||60);k++){const G=new Game({rnd});for(let i=0;i<N;i++)G.addBot();A(G.start(),'start');let last='',guard=0;
+  while(G.phase!='yearbook'){G.tick(.1);G.flush();A(++guard<20000,'stuck '+G.phase);if(G.phase=='reveal'&&last!='reveal'){const r=G.res;nights++;if(r.caught){caught++;byN[G.night]++}r.imps.forEach(i=>{if(r.guess[i]==r.place)found+=1/r.imps.length});if(G.wrong&&r.top==G.wrong.p)wrongTop++;G.players.forEach((p,i)=>{A(p.vote!=null||p.guess!=null,'vote');stops+=p.stops.length;if(!r.imps.includes(i)){stu++;ss+=r.delta[i];if(p.done.includes(G.addr(i)))party++;sees+=p.diary.length}else is+=r.delta[i]/r.imps.length})}last=G.phase}
+  A(G.awards.length==N,'awards');G.players.forEach(p=>A(p.clout>=0&&isFinite(p.clout),'clout'));g++}
+ console.log(`${N} players: caught ${(caught/nights*100|0)}% (by year ${byN.map(x=>(x/g*100|0)+'%').join(' ')}), impostor finds party ${(found/nights*100|0)}%, party attendance ${(party/stu*100|0)}%, sightings/student ${(sees/stu).toFixed(1)}, stops ${(stops/nights/N).toFixed(1)}, avg pts student ${(ss/stu).toFixed(0)} impostor ${(is/nights).toFixed(0)}, wrong address blamed ${(wrongTop/g*100|0)}%, ${((Date.now()-t0)/g|0)}ms/game`)}
+// secrets stay secret
+{const G=new Game({rnd});G.join({name:'A',look:0,id:'a'});for(let i=0;i<5;i++)G.addBot();G.join({name:'a',look:0,id:'b'});A(G.players[6].name=='a 2'&&G.players[6].look!=0,'dupe');G.start();for(let n=0;n<4;n++){for(let i=0;i<7;i++){const v=JSON.stringify(G.view(i));A(!v.includes('"imps"')&&!v.includes('"wrong"'),'leak');if(G.imps.includes(i))A(G.view(i).place==null,'imp told')}
+ G.input(0,{k:'pos',x:NaN,z:1});G.input(0,{k:'vote',p:99});G.input(0,{k:'say',s:'x'});G.input(0,null);G.input(0,{k:'ready'});G.input(6,{k:'ready'});G.tick(.1);A(G.phase=='walk','walk');const x=G.players[0].x;G.input(0,{k:'pos',x:x+500,z:0,y:0,m:1});A(Math.abs(G.players[0].x-x)<12,'teleport');
+ while(G.phase=='walk')G.tick(.1);G.input(0,{k:'ans',s:'<b>'+'x'.repeat(99)});G.input(6,{k:'ans',s:'ok'});while(G.phase=='question')G.tick(.1);A(G.players[0].ans.length==44,'cut');
+ if(!G.imps.includes(0)){G.input(0,{k:'vote',p:0});A(G.players[0].vote==null,'self');G.input(0,{k:'guess',pl:1});A(G.players[0].guess==null,'student guess')}
+ while(G.phase=='vote')G.tick(.1);const D=G.dump(),H=new Game({rnd,saved:JSON.parse(JSON.stringify(D))});A(H.phase=='reveal'&&H.view(0).res,'restore');G.input(0,{k:'ready'});G.input(6,{k:'ready'});for(let q=0;q<60;q++)G.tick(.1);A(G.phase!='reveal','skip')}A(G.phase=='yearbook','end')}
+console.log('PASS');

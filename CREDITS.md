@@ -30,3 +30,9 @@ To repaint the assets, save each scan as a PNG in `art/` under the name used in 
 The maxims on the Poor Richard cards come from Benjamin Franklin's *Poor Richard's Almanack*. The rest is original.
 
 The blackletter is UnifrakturMaguntia, with k, y, A and Y from Manufacturing Consent because the old forms are hard to read. Text is Alegreya. All load from Google Fonts. The large titles are drawn lettering in `src/titles.json`, with flourishes made for this game. The wax seal uses UnifrakturCook.
+
+## The walking game
+
+The campus, characters, map, music and sounds are made in code. Skies, portraits and letter pictures are cropped from the public-domain paintings listed above. The music opens with the first bars of Bach's Prelude in C major (1722).
+
+Built with [three.js](https://threejs.org) and [PeerJS](https://peerjs.com), both under the MIT license.

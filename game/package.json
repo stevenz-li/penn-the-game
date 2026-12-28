@@ -1,0 +1,15 @@
+{
+  "name": "penn-the-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --target=es2020 --outfile=../play/play.js",
+    "test": "node test/core.test.mjs 40"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "peer": "^1.0.2",
+    "peerjs": "^1.5.5",
+    "three": "^0.188.0"
+  }
+}

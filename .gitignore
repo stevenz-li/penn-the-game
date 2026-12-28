@@ -1,3 +1,5 @@
-art/
+/art/
+/src/art/
 __pycache__/
 .DS_Store
+node_modules/
