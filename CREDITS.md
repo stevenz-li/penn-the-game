@@ -21,7 +21,7 @@ All are in the public domain.
 | The Startup | Jean Siméon Chardin, *Soap Bubbles*, ca. 1733-34 | [The Met 435888](https://www.metmuseum.org/art/collection/search/435888) |
 | Poor Richard | Charles Willson Peale, *Benjamin Franklin*, 1787 | [The Met 371976](https://www.metmuseum.org/art/collection/search/371976) |
 | Poor Richard header | James McNeill Whistler, *Cremorne Gardens, No. 2*, ca. 1870-80 | [The Met 13223](https://www.metmuseum.org/art/collection/search/13223) |
-| 25th reunion | Jan Steen, *The Dissolute Household*, ca. 1663-64 | [The Met 437747](https://www.metmuseum.org/art/collection/search/437747) |
+| The 25th reunion | Jan Steen, *The Dissolute Household*, ca. 1663-64 | [The Met 437747](https://www.metmuseum.org/art/collection/search/437747) |
 
 To repaint the assets, save each scan as a PNG in `art/` under the name used in `src/board.py` and `src/misc.py`. The Eakins rower was also trimmed by about 2% on each side to remove the bare canvas edge.
 
@@ -29,4 +29,4 @@ To repaint the assets, save each scan as a PNG in `art/` under the name used in 
 
 The maxims on the Poor Richard cards come from Benjamin Franklin's *Poor Richard's Almanack*. The rest is original.
 
-Typefaces are UnifrakturCook, UnifrakturMaguntia, Manufacturing Consent and Alegreya, loaded from Google Fonts.
+The blackletter is UnifrakturMaguntia, with k, y, A and Y from Manufacturing Consent because the old forms are hard to read. Text is Alegreya. All load from Google Fonts. The large titles are drawn lettering in `src/titles.json`, with flourishes made for this game. The wax seal uses UnifrakturCook.
