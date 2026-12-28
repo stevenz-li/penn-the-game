@@ -21,7 +21,7 @@ export const BLD=[
  [-20,15,10,9,'frat0'],[-37,15,11,9,'frat1'],[-54,15,10,9,'frat2'],[7,15.5,11,10,'castle'],
  [-34,51.5,62,13,'quad'],[22,-33,36,13,'vanpelt'],[34,33,40,13,'college'],[66,33,15,13,'cohen'],
  [75,-8,15,23,'furness'],[96,-34,32,13,'drl'],[108,22,12,44,'field'],[52,-34,12,11,'annex'],[49,58,24,9,'annex']];
-export const RND=[[-31,-31,12.4,'drum'],[-66,-20,3,'wraps'],[20,-20.5,4.6,'button'],[34,18.6,1.7,'ben'],[10,57.5,9.5,'pond']];
+export const RND=[[-31,-31,12.4,'drum'],[-69.7,-20.6,2.9,'duel'],[-62.3,-20.6,2.9,'duel'],[-66,-20.6,2.6,'duel'],[20,-20.4,4.8,'hat'],[34,18.6,1.7,'ben'],[10,57.5,9.5,'pond']];
 // street trees: the elms over Locust Walk, then the green
 export const TREES=[];
 for(let x=-112;x<=48;x+=10.5){if(Math.abs(x+6)>5&&!(x>10&&x<30))TREES.push([x+1.5*Math.sin(x*3.1),-5.6,1]);if(Math.abs(x+6)>5)TREES.push([x+5+1.5*Math.sin(x*1.7),5.8,1])}

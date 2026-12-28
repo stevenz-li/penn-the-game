@@ -31,10 +31,10 @@ export class Host{
     const G=this.game;for(const{e,to}of G.flush()){if(to==null||to==this.seat)this.on.event(e);for(const[c,s]of this.C)if(s.seat>=0&&(to==null||to==s.seat)&&c.open)c.send({k:'e',e})}
     this.k++;if(G.n!=this.n){this.n=G.n;this.on.view(G.view(this.seat))}if(this.k%2==0)this.on.snap(G.snap(this.seat));
     for(const[c,s]of this.C){if(s.seat<0||!c.open)continue;if(t-s.at>9000){this.lost(c,s);try{c.close()}catch{}continue}if(s.n!=G.n){s.n=G.n;c.send({k:'v',v:G.view(s.seat)})}if(this.k%2==0){const q=G.snap(s.seat),o=JSON.stringify(q.o)+q.h;if(o!=s.o||this.k%20==0){s.o=o;c.send({k:'s',s:q})}}}
-    if(this.k%40==0&&this.code&&!this.practice)store.set('penn.host',{at:Date.now(),code:this.code,game:G.dump()},ss)}
-  close(){this.over=true;setTimeout(()=>{try{this.rl&&this.rl.close()}catch{}},500);this.stop();store.set('penn.host',null,ss);for(const[c]of this.C)try{c.send({k:'no',why:'The host ended the room.'})}catch{}const p=this.peer;this.peer=null;setTimeout(()=>p&&p.destroy(),400)}
+    if(this.k%40==0&&(this.code||this.practice)&&G.players.length>1){const s={at:Date.now(),code:this.code,id:me(),game:G.dump()};if(this.practice)store.set('penn.solo',G.phase=='yearbook'||G.phase=='lobby'?null:s);else{store.set('penn.host',s,ss);store.set('penn.host',s)}}}
+  close(){this.over=true;setTimeout(()=>{try{this.rl&&this.rl.close()}catch{}},500);this.stop();if(this.practice)store.set('penn.solo',null);else{store.set('penn.host',null,ss);store.set('penn.host',null)}for(const[c]of this.C)try{c.send({k:'no',why:'The host ended the room.'})}catch{}const p=this.peer;this.peer=null;setTimeout(()=>p&&p.destroy(),400)}
 }
-export const savedRoom=()=>{const s=store.get('penn.host',ss);return s&&Date.now()-s.at<600000?s:null};
+const recent=(s,t)=>s&&Date.now()-s.at<t?s:null;export const savedRoom=()=>recent(store.get('penn.host',ss),600000),lastRoom=()=>savedRoom()||recent(store.get('penn.host'),600000),savedSolo=()=>recent(store.get('penn.solo'),3600000),beMe=id=>id&&store.set('penn.id',id,ss);
 export class Guest{
   constructor({on}){this.on=on;this.host=false;this.live=true;this.tries=0}
   join(code,o){this.code=code.toUpperCase();this.o=o;return new Promise((res,rej)=>{this.res=res;this.rej=rej;this.dial()})}

@@ -99,7 +99,7 @@ export class Game{
   // ---------- what one person may know
   view(i){const p=this.players[i],ph=this.phase,v={ph,t:+this.t.toFixed(1),night:this.night,me:i,n:this.n,talk:this.talk,practice:this.practice,
       players:this.players.map((q,j)=>({name:q.name,look:q.look,clout:q.clout,bot:q.bot,on:q.on,ok:ph=='letter'||ph=='reveal'?q.ready:ph=='question'?q.ans!=null:ph=='vote'?q.vote!=null||q.guess!=null:ph=='walk'?!!q.bell:false}))};
-    if(ph=='lobby'){v.chat=this.chat;return v}if(ph=='yearbook'){v.awards=this.awards;v.chat=this.chat;return v}
+    v.at=[+p.x.toFixed(1),+p.z.toFixed(1)];if(ph=='lobby'){v.chat=this.chat;return v}if(ph=='yearbook'){v.awards=this.awards;v.chat=this.chat;return v}
     const imp=this.imps.includes(i);v.imp=imp;v.count=this.imps.length;v.place=this.addr(i);v.list=p.list;v.done=p.done;v.stops=p.stops.map(s=>s.pl);v.diary=p.diary;v.asked=p.asked;
     if(ph=='question'){v.q=this.q;v.ans=p.ans;v.opts=p.opts}
     if(ph=='vote'){v.q=this.q;v.answers=this.players.map(q=>q.ans);v.vote=p.vote;v.guess=p.guess;v.chat=this.chat}

@@ -9,13 +9,14 @@
 <meta name="theme-color" content="#1f1d1b">
 <meta property="og:title" content="Penn: The Game">
 <meta property="og:description" content="Everyone gets the address. One of you goes to Penn State.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Alegreya+SC:wght@500;700;800&family=Manufacturing+Consent&family=UnifrakturMaguntia&display=swap">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Penn"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
+<link rel="preload" href="fonts/unifrakturmaguntia400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="play.css">
 </head>
 <body>
 <main id="home">
-  <img class="hero" src="art/home.webp" alt="Benjamin West’s painting of Benjamin Franklin raising a key to the lightning">
+  <picture><source media="(max-width:700px)" srcset="art/home-s.webp"><img class="hero" src="art/home.webp" alt="Benjamin West’s painting of Benjamin Franklin raising a key to the lightning"></picture>
   <div class="homebox"><h1 id="hometitle" aria-label="Penn: The Game"></h1><p class="tagl">One of you goes to Penn State.</p><div id="homebtns"></div><p class="fine">A Class Board 2027 production. Satire. Not an official University publication.</p></div>
 </main>
 <main id="stage" hidden>
@@ -33,7 +34,7 @@
   <div id="over"></div>
 </main>
 <div id="pop" hidden></div>
-<div id="load" hidden><p class="bl">Painting campus</p></div>
+<div id="load" hidden role="status"><p class="bl">Painting campus</p><div class="lbar"><i id="lbar"></i></div></div>
 <script src="play.js"></script>
 </body>
 </html>
