@@ -4,7 +4,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory='play'));threading.Thread(target=srv.serve_forever,daemon=True).start()
 ps=subprocess.Popen(['node','game/node_modules/peer/dist/bin/peerjs.js','--port','9017','--host','127.0.0.1'],stdout=subprocess.DEVNULL);import atexit;atexit.register(ps.terminate);time.sleep(1.5)
-U=f'http://127.0.0.1:{srv.server_port}/?peer=127.0.0.1:9017';A=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-features=WebRtcHideLocalIpsWithMdns']
+U=f'http://127.0.0.1:{srv.server_port}/?peer=127.0.0.1:9017'+('&nodirect=1&relay=ws://127.0.0.1:9018' if os.environ.get('RELAY') else '');A=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-features=WebRtcHideLocalIpsWithMdns']
 def ok(c,m):
     print(('ok   ' if c else 'FAIL ')+m,flush=True)
     if not c:raise SystemExit(1)
@@ -35,9 +35,9 @@ with sync_playwright() as p:
             # stop: put emmi on a landmark via the host and hold on her own device
             h.evaluate("()=>{const p=PENN.room.game.players[1],q=PENN.PL[PENN.room.game.players[1].list[0]];p.x=q.x;p.z=q.z}");kk=g.evaluate("()=>{const q=PENN.PL[PENN.V.list[0]];PENN.me.x=q.x;PENN.me.z=q.z;return PENN.V.list[0]}");g.wait_for_selector('#do:not([hidden])',timeout=9000);bb=g.locator('#do').bounding_box();g.evaluate("()=>{const b=document.getElementById('do');b.dispatchEvent(new PointerEvent('pointerdown',{pointerId:1,bubbles:true}))}");g.wait_for_function("k=>PENN.V.done.includes(k)",arg=kk,timeout=15000);ok(True,'guest holds the button and the stop counts')
             # guest drops out mid-walk and returns to the same seat
-            g.reload();g.wait_for_timeout(700)
+            gu=g.url;g.goto('about:blank')
             ok(h.evaluate("()=>new Promise(r=>{let n=0;const i=setInterval(()=>{if(!PENN.V.players[1].on||n++>60){clearInterval(i);r(!PENN.V.players[1].on)}},200)})"),'host notices the drop, a computer takes over')
-            g.wait_for_function("window.PENN&&PENN.V&&PENN.V.ph",timeout=60000);fast(g);ok(g.evaluate("PENN.V.me")==1 and g.evaluate("PENN.V.players[1].name")=='Emmi','reload returns to the same seat')
+            g.goto(gu);g.wait_for_function("window.PENN&&PENN.V&&PENN.V.ph",timeout=60000);fast(g);ok(g.evaluate("PENN.V.me")==1 and g.evaluate("PENN.V.players[1].name")=='Emmi','reload returns to the same seat')
         h.evaluate("()=>{PENN.room.game.t=.6}")
         for q in pp:q.wait_for_selector('#qf',timeout=60000)
         g.fill('#qa','<img src=x onerror=alert(1)>');g.click('#qs');h.click('[data-o="1"]');k.click('[data-o="2"]')

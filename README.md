@@ -21,8 +21,9 @@ No friends awake? Practice with computers.
 
 ## How it works
 
-- `play/` is the finished game. It is plain files: put the folder on any website and it runs, multiplayer included. It has to be served from a web address, not opened as a file.
-- One player's browser hosts the room and the others connect to it directly. The free [PeerJS](https://peerjs.com) service only introduces them. If the host closes the page, the game waits for them to come back.
+- `play/` is the finished game. It is plain files: put the folder on any website and it runs. It has to be served from a web address, not opened as a file.
+- One player's browser hosts the room and the others connect to it directly. The free [PeerJS](https://peerjs.com) service only introduces them. If the host's page reloads, the room comes back by itself.
+- Some networks block direct connections. On stevenzli.com those players are carried by a small relay (`game/relay.ts`, served at `/api/penn`). Without that endpoint the game still works, but players on strict networks may not be able to join.
 - `game/` is the source. `cd game && npm install`, then `npm run build` rebuilds `play/play.js` and `npm test` plays hundreds of games and prints the balance.
 - The rules are in `game/src/core.js`, every line of writing is in `game/src/words.js`, and the campus layout is in `game/src/map.js`.
 
