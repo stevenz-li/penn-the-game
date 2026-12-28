@@ -30,7 +30,7 @@ export class Host{
   loop(){const t=performance.now();let dt=Math.min(1.5,(t-this.last)/1000);this.last=t;if(this.paused)return;while(dt>0){const d=Math.min(.1,dt);this.game.tick(d);dt-=d}
     const G=this.game;for(const{e,to}of G.flush()){if(to==null||to==this.seat)this.on.event(e);for(const[c,s]of this.C)if(s.seat>=0&&(to==null||to==s.seat)&&c.open)c.send({k:'e',e})}
     this.k++;if(G.n!=this.n){this.n=G.n;this.on.view(G.view(this.seat))}if(this.k%2==0)this.on.snap(G.snap(this.seat));
-    for(const[c,s]of this.C){if(s.seat<0||!c.open)continue;if(t-s.at>9000){this.lost(c,s);try{c.close()}catch{}continue}if(s.n!=G.n){s.n=G.n;c.send({k:'v',v:G.view(s.seat)})}if(this.k%2==0)c.send({k:'s',s:G.snap(s.seat)})}
+    for(const[c,s]of this.C){if(s.seat<0||!c.open)continue;if(t-s.at>9000){this.lost(c,s);try{c.close()}catch{}continue}if(s.n!=G.n){s.n=G.n;c.send({k:'v',v:G.view(s.seat)})}if(this.k%2==0){const q=G.snap(s.seat),o=JSON.stringify(q.o)+q.h;if(o!=s.o||this.k%20==0){s.o=o;c.send({k:'s',s:q})}}}
     if(this.k%40==0&&this.code&&!this.practice)store.set('penn.host',{at:Date.now(),code:this.code,game:G.dump()},ss)}
   close(){this.over=true;setTimeout(()=>{try{this.rl&&this.rl.close()}catch{}},500);this.stop();store.set('penn.host',null,ss);for(const[c]of this.C)try{c.send({k:'no',why:'The host ended the room.'})}catch{}const p=this.peer;this.peer=null;setTimeout(()=>p&&p.destroy(),400)}
 }
@@ -40,11 +40,11 @@ export class Guest{
   join(code,o){this.code=code.toUpperCase();this.o=o;return new Promise((res,rej)=>{this.res=res;this.rej=rej;this.dial()})}
   hear(m){this.at=performance.now();if(m.k=='hi'){this.tries=0;this.ok=true;this.up&&this.up();if(this.res){this.res(this.code);this.res=this.rej=null}else this.on.back()}else if(m.k=='no'){this.live=false;this.done=true;clearInterval(this.pi);if(this.rej)this.rej(Error(m.why));else this.on.ended(m.why)}else if(m.k=='v')this.on.view(m.v);else if(m.k=='s')this.on.snap(m.s);else if(m.k=='e')this.on.event(m.e)}
   beat(again){clearInterval(this.pi);this.at=performance.now();this.pi=setInterval(()=>{this.send({k:'ping'});if(performance.now()-this.at>7000)again('quiet')},2000)}
-  dial(){if(!this.live)return;const relay=this.via=='relay'||noDirect;const p=this.peer=new Peer(opts());let done=false;this.done=false;
+  dial(){if(!this.live)return;const relay=(this.via??=store.get('penn.via',ss))=='relay'||noDirect;const p=this.peer=new Peer(opts());let done=false;this.done=false;
     const again=why=>{if(done||this.done||!this.live)return;done=true;clearTimeout(t);clearInterval(this.pi);try{p.destroy()}catch{}try{this.w&&this.w.close()}catch{}this.w=null;this.c=null;
       if(this.rej&&(why=='none'||this.tries>=5)){this.live=false;this.rej(Error(why=='none'?'No room with that code. Check it with the host.':`Could not reach that room. Ask the host to keep the game open, then try again.${this.why?` (${this.why})`:''}`));return}
-      this.tries++;if(!relay&&!this.ok&&(why=='slow'||why=='closed'||why=='webrtc'))this.via='relay';if(!this.rej)this.on.lost(this.tries);if(this.tries>40){this.live=false;this.on.ended('Lost the room. The host may have closed it.');return}setTimeout(()=>this.dial(),Math.min(4000,400*this.tries))};
-    const t=setTimeout(()=>again('slow'),relay?16000:8000);this.up=()=>clearTimeout(t);
+      this.tries++;if(!relay&&!this.ok&&(why=='slow'||why=='closed'||why=='webrtc')){this.via='relay';store.set('penn.via','relay',ss)}if(!this.rej)this.on.lost(this.tries);if(this.tries>40){this.live=false;this.on.ended('Lost the room. The host may have closed it.');return}setTimeout(()=>this.dial(),Math.min(4000,400*this.tries))};
+    const t=setTimeout(()=>again('slow'),relay?16000:5000);this.up=()=>clearTimeout(t);
     p.on('error',e=>{if(e.type=='peer-unavailable')again(this.rej?'none':'away');else if(!(relay&&this.w))again(e.type)});
     p.on('open',()=>{const c=p.connect(PRE+this.code,{reliable:true,serialization:'json',metadata:relay?{relay:1}:undefined});
       if(relay){this.wire(again);return}
