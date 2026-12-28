@@ -42,7 +42,7 @@ export class Guest{
   beat(again){clearInterval(this.pi);this.at=performance.now();this.pi=setInterval(()=>{this.send({k:'ping'});if(performance.now()-this.at>7000)again('quiet')},2000)}
   dial(){if(!this.live)return;const relay=this.via=='relay'||noDirect;const p=this.peer=new Peer(opts());let done=false;this.done=false;
     const again=why=>{if(done||this.done||!this.live)return;done=true;clearTimeout(t);clearInterval(this.pi);try{p.destroy()}catch{}try{this.w&&this.w.close()}catch{}this.w=null;this.c=null;
-      if(this.rej&&(why=='none'||this.tries>=5)){this.live=false;this.rej(Error(why=='none'?'No room with that code. Check it with the host.':'Could not reach that room. Ask the host to keep the game open, then try again.'));return}
+      if(this.rej&&(why=='none'||this.tries>=5)){this.live=false;this.rej(Error(why=='none'?'No room with that code. Check it with the host.':`Could not reach that room. Ask the host to keep the game open, then try again.${this.why?` (${this.why})`:''}`));return}
       this.tries++;if(!relay&&!this.ok&&(why=='slow'||why=='closed'||why=='webrtc'))this.via='relay';if(!this.rej)this.on.lost(this.tries);if(this.tries>40){this.live=false;this.on.ended('Lost the room. The host may have closed it.');return}setTimeout(()=>this.dial(),Math.min(4000,400*this.tries))};
     const t=setTimeout(()=>again('slow'),relay?16000:8000);this.up=()=>clearTimeout(t);
     p.on('error',e=>{if(e.type=='peer-unavailable')again(this.rej?'none':'away');else if(!(relay&&this.w))again(e.type)});
@@ -50,7 +50,7 @@ export class Guest{
       if(relay){this.wire(again);return}
       this.c=c;c.on('open',()=>{c.send({k:'hello',id:me(),...this.o});this.beat(again)});c.on('data',m=>this.hear(m));c.on('close',()=>again('closed'));c.on('error',()=>again('webrtc'))})}
   // the host needs a moment to pick up the relay, so knock a few times
-  wire(again,n=0){setTimeout(()=>{if(!this.live||this.done)return;const w=this.w=new WebSocket(relayUrl({room:this.code,id:me()}));let heard=false;w.onmessage=e=>{const m=JSON.parse(e.data);if(m.k=='relay'){heard=true;this.c={open:true,send:x=>w.readyState==1&&w.send(JSON.stringify(x))};this.c.send({k:'hello',id:me(),...this.o});this.beat(again);return}this.hear(m)};w.onclose=()=>{if(this.w!=w)return;if(!heard&&n<9)this.wire(again,n+1);else again('closed')}},n?900:500)}
+  wire(again,n=0){setTimeout(()=>{if(!this.live||this.done)return;const w=this.w=new WebSocket(relayUrl({room:this.code,id:me()}));let heard=false;w.onmessage=e=>{const m=JSON.parse(e.data);if(m.k=='relay'){heard=true;this.c={open:true,send:x=>w.readyState==1&&w.send(JSON.stringify(x))};this.c.send({k:'hello',id:me(),...this.o});this.beat(again);return}this.hear(m)};w.onclose=e=>{if(this.w!=w)return;this.why=e.code;if(!heard&&n<9)this.wire(again,n+1);else again('closed')}},n?900:500)}
   send(m){if(this.c&&this.c.open)this.c.send(m)}
   close(){this.live=false;clearInterval(this.pi);try{this.c.send({k:'bye'})}catch{}const p=this.peer;setTimeout(()=>{try{p.destroy()}catch{}try{this.w&&this.w.close()}catch{}},300)}
 }
